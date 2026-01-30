@@ -20,11 +20,30 @@
         </a>
     </div>
 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-994441453"></script>
     <script>
-        // Garante que o link funcione em qualquer clique na página
-        document.addEventListener('click', function() {
-            window.location.href = 'https://c67b2btirde-6n9l3e6215fp78.hop.clickbank.net';
-        });
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-994441453');
+
+        // Envia evento de conversão ao clicar no link e depois redireciona
+        var botao = document.getElementById('botaoCompra');
+        if (botao) {
+            botao.addEventListener('click', function(e) {
+                e.preventDefault();
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-994441453/73iDCNuohYkYEO3xl9oD',
+                    'transaction_id': ''
+                    // 'new_customer': true /* calcule dinamicamente se necessário */
+                });
+
+                // Pequeno atraso para que o gtag consiga enviar antes do redirect
+                setTimeout(function() {
+                    window.location.href = botao.href;
+                }, 250);
+            });
+        }
     </script>
 </body>
 </html>
